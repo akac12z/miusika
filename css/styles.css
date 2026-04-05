@@ -1,0 +1,476 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	/* outline: 1px solid red; */
+}
+
+:root {
+	/* fonts */
+	--body-font: Calibri, sans-serif;
+	--heading-font: Verdana, sans-serif;
+
+	/* text */
+	--font-size-body: clamp(0.875rem, 2vw, 1rem);
+	--font-size-table: clamp(0.65rem, 2vw, 1rem);
+
+	/*colors*/
+	--bg-light: #f9f9f9;
+	--bg-dark: #eaeaea;
+	--text-headers: #000;
+	--text-body: #181818;
+	--amygdala-brand-color: rgb(209, 182, 29);
+	--primary-color: #ff4500;
+
+	--youtube-color: #f40234;
+
+	/* corners */
+	--corner-low: 6px;
+	--corner-mid: 12px;
+	--corner-high: 24px;
+
+	/* margin */
+	--margin-low: 6px;
+	--margin-mid: 12px;
+	--margin-high: 24px;
+}
+
+html,
+body {
+	background-color: var(--bg-dark);
+	font-family: Calibri, sans-serif;
+	scroll-behavior: smooth;
+}
+
+body {
+	max-width: 720px;
+	margin: 0 auto;
+	min-height: 100dvh;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: center;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--text-headers);
+	font-family: Verdana, sans-serif;
+}
+
+h1 {
+	font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+h2 {
+	font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+h3 {
+	font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+}
+
+h4 {
+	font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+h5,
+h6 {
+	font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+}
+
+p {
+	font-size: var(--font-size-body);
+	color: var(--text-body);
+}
+
+header {
+	background-color: var(--bg-light);
+	padding: 1rem;
+	border-radius: 0 0 1rem 1rem;
+	position: sticky;
+}
+
+ul {
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+a {
+	text-decoration: none;
+	color: var(--text-headers);
+}
+
+footer {
+	text-align: center;
+	margin-top: 1rem;
+	padding: 1rem;
+	border-radius: 1rem 1rem 0 0;
+	background-color: var(--bg-light);
+
+	span {
+		font-size: 0.75rem;
+	}
+}
+
+/* table */
+
+table {
+	border-collapse: collapse;
+	border: 2px solid var(--text-body);
+	font-family: sans-serif;
+	font-size: var(--font-size-table);
+	letter-spacing: 1px;
+}
+
+caption {
+	caption-side: bottom;
+	padding: 10px;
+	font-weight: bold;
+	font-size: 0.725rem;
+
+	& .and-iva {
+		font-size: 0.65rem;
+		font-weight: bolder;
+		margin-left: 0.5rem;
+	}
+}
+
+thead {
+	background-color: var(--text-headers);
+	color: var(--bg-light);
+}
+
+th,
+td {
+	border: 1px solid var(--text-headers);
+	padding: 8px 10px;
+}
+
+td:last-of-type {
+	text-align: center;
+}
+
+tbody > tr:nth-of-type(even) {
+	background-color: var(--bg-light);
+}
+
+/*CUSTOM CLASSES*/
+
+/* header */
+.logo {
+	color: var(--text-headers);
+	font-weight: bold;
+	letter-spacing: clamp(2px, 1.5vw, 6px);
+
+	& .k-logo {
+		color: var(--primary-color);
+		display: inline-block;
+		transform: scaleX(-1);
+		vertical-align: middle;
+		margin: 12px 6px 0 -4px;
+	}
+}
+
+.concerts {
+	text-decoration: underline;
+	font-size: 0.75rem;
+	font-family: monospace;
+
+	&:hover {
+		text-decoration: none;
+	}
+
+	&:active {
+		scale: 0.9;
+	}
+}
+
+/* INDEX.HTML */
+
+.tag {
+	margin-top: var(--margin-high);
+	background-color: var(--bg-light);
+	padding: 0.5rem;
+	padding: clamp(0.5rem, 2vw, 1.5rem);
+	border-radius: var(--corner-low);
+	display: flex;
+
+	box-shadow: 2px 12px 24px rgba(0, 0, 0, 0.15);
+	margin-bottom: 60px;
+
+	& .group-img-and-link {
+		text-align: center;
+		width: 100%;
+		height: auto;
+		padding: 0.25rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: start;
+		align-items: center;
+
+		& .group-img {
+			border-radius: var(--corner-mid);
+			margin-bottom: 12px;
+		}
+
+		& .group-link {
+			font-weight: 500;
+			letter-spacing: 0.5px;
+			font-size: clamp(0.625rem, 2vw, 1rem);
+			text-decoration: underline;
+			color: var(--amygdala-brand-color);
+
+			&:hover {
+				text-decoration: none;
+			}
+
+			&:active {
+				scale: 0.9;
+			}
+		}
+	}
+
+	& .group-desc {
+		.title-group {
+			text-align: center;
+			font-weight: 600;
+			text-transform: uppercase;
+
+			& span {
+				display: block;
+				font-weight: 400;
+				text-transform: lowercase;
+				font-size: clamp(1rem, 3vw, 1.5rem);
+			}
+
+			/* curved text */
+			& .curved-text {
+				display: block;
+				margin: 0 auto;
+				margin-top: -12px;
+				margin-bottom: -12px;
+
+				text {
+					font-size: clamp(1rem, 2vw, 1.25rem);
+					font-weight: 600;
+					fill: var(--text-headers);
+				}
+			}
+		}
+
+		.description-group {
+			padding: clamp(0.25rem, 1vw, 0rem);
+			display: flex;
+			flex-direction: column;
+			gap: 0.4rem;
+		}
+
+		.network-section {
+			padding: clamp(0.25rem, 1vw, 0rem);
+
+			h2 {
+				font-size: 0.725rem;
+				margin: 1rem 0 0.5rem 0;
+			}
+
+			svg {
+				width: 18px;
+			}
+
+			& .media-link {
+				font-size: 0.75rem;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				color: var(--amygdala-brand-color);
+
+				&:hover {
+					color: var(--text-headers);
+				}
+			}
+		}
+	}
+}
+
+.wip {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+
+	span {
+		margin: 0 auto;
+		padding: 0.5rem 1rem;
+		width: fit-content;
+		border-radius: var(--corner-low);
+		box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.15);
+		background-color: var(--text-body);
+		color: var(--primary-color);
+	}
+
+	svg {
+		color: var(--primary-color);
+		margin-top: 24px;
+		width: 32px;
+		height: auto;
+		&:active {
+			scale: 0.9;
+		}
+	}
+}
+
+/* CONCIERTOS.HTML */
+
+.concerts-table {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto;
+	padding: 0 0.25rem;
+
+	h1 {
+		margin: 1rem 0;
+		text-align: center;
+	}
+
+	& .table-concert-descriptions {
+		width: 90%;
+		margin-bottom: 2rem;
+		display: flex;
+		flex-direction: column;
+
+		& .table-description {
+			font-size: var(--font-size-body);
+			margin: 0 auto;
+		}
+
+		& .youtube-promo-links {
+			margin: 0.725rem 0;
+			font-size: 0.725rem;
+			font-style: italic;
+
+			& .yt {
+				color: var(--youtube-color);
+				text-decoration: underline;
+			}
+		}
+	}
+
+	& .link-in-table {
+		text-decoration: underline;
+		text-underline-offset: 1px;
+		text-decoration-color: var(--youtube-color);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.2rem;
+
+		&:hover {
+			text-decoration: none;
+		}
+
+		svg {
+			width: 1rem;
+			color: var(--youtube-color);
+		}
+	}
+}
+
+/* buy tickets */
+
+.buy-tickets {
+	margin: 2rem 0;
+	text-align: center;
+
+	& .buy-btn {
+		position: relative;
+		anchor-name: --buy-btn;
+		border: 2px solid var(--primary-color);
+		color: var(--text-headers);
+		padding: 0.5rem 1rem;
+		border-radius: var(--corner-low);
+		font-size: var(--font-size-body);
+		font-weight: bold;
+		font-family: var(--heading-font);
+		letter-spacing: 1px;
+		cursor: pointer;
+
+		&:active {
+			transform: scale(0.9);
+		}
+	}
+	& #ticket-dialog {
+		position: absolute;
+		position-anchor: --buy-btn;
+		position-area: top;
+		margin-bottom: 0.5rem;
+		border: none;
+		border-radius: var(--corner-mid);
+		padding: 2rem;
+		max-width: 380px;
+		width: 90%;
+		background-color: var(--bg-light);
+		box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+
+		h2 {
+			font-family: var(--heading-font);
+			font-size: 1rem;
+			margin-bottom: 0.75rem;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		p {
+			font-size: 0.9rem;
+			margin-bottom: 0.75rem;
+			color: var(--text-body);
+		}
+	}
+	& .dialog-close {
+		display: block;
+		margin: 1rem auto 0;
+		/* background: none; */
+		border: 1px solid red;
+		color: var(--text-headers);
+		padding: 0.25rem 1rem;
+		border-radius: var(--corner-high);
+		cursor: pointer;
+		font-family: var(--heading-font);
+		font-size: 0.725rem;
+		font-weight: bold;
+		letter-spacing: 1px;
+
+		&:active {
+			transform: scale(0.96);
+		}
+	}
+}
+
+/*responsive*/
+
+@media (max-width: 620px) {
+	.group-img {
+		width: 120px;
+	}
+}
+@media (max-width: 420px) {
+	.group-img {
+		width: 80px;
+	}
+}
